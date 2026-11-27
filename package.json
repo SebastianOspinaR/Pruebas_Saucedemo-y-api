@@ -1,0 +1,27 @@
+{
+  "name": "qa-technical-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prueba técnica QA: UI (SauceDemo), API y Performance (Restful Booker)",
+  "scripts": {
+    "test:ui": "bddgen && playwright test --project=ui",
+    "test:api": "bddgen && playwright test --project=api",
+    "test:all": "bddgen && playwright test --project=ui --project=api",
+    "test:ui:headed": "bddgen && playwright test --project=ui --headed",
+    "perf": "node -e \"require('fs').mkdirSync('reports/performance',{recursive:true})\" && k6 run performance/get-booking-load.js",
+    "perf:report": "node -e \"require('fs').mkdirSync('reports/performance',{recursive:true})\" && k6 run --out web-dashboard=export=reports/performance/report.html performance/get-booking-load.js",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit",
+    "bddgen": "bddgen",
+    "test:smoke": "bddgen && playwright test --project=ui --project=api --grep @smoke"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^20.14.0",
+    "playwright-bdd": "^9.2.1",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

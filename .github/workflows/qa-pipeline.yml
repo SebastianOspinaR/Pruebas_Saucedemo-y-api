@@ -1,0 +1,108 @@
+name: QA Pipeline
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      force_failure:
+        description: 'Forzar un fallo intencional (evidencia de ejecución fallida)'
+        type: boolean
+        default: false
+
+env:
+  CI: true
+  NODE_VERSION: '20'
+
+jobs:
+  ui-tests:
+    name: UI tests (SauceDemo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FORCE_FAILURE: ${{ inputs.force_failure }}
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Instalar navegador
+        run: npx playwright install --with-deps chromium
+      - name: Ejecutar pruebas UI (Gherkin → Playwright)
+        run: npx bddgen && npx playwright test --project=ui --project=pipeline-demo
+      - name: Publicar reportes UI
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-ui
+          path: reports/
+          retention-days: 14
+
+  api-tests:
+    name: API tests (Restful Booker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Ejecutar pruebas API (Gherkin → Playwright)
+        run: npx bddgen && npx playwright test --project=api
+      - name: Publicar reportes API
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-api
+          path: reports/
+          retention-days: 14
+
+  performance:
+    name: Performance (k6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true   # informativo: depende de un servicio público compartido (Heroku)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: grafana/setup-k6-action@v1
+      - name: Ejecutar prueba de carga
+        env:
+          K6_WEB_DASHBOARD: 'true'
+          K6_WEB_DASHBOARD_EXPORT: reports/performance/report.html
+        run: |
+          mkdir -p reports/performance
+          k6 run performance/get-booking-load.js
+      - name: Publicar reportes de performance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-performance
+          path: reports/performance/
+          retention-days: 14
+
+  resultado:
+    name: Resultado del pipeline
+    runs-on: ubuntu-latest
+    if: always()
+    needs: [ui-tests, api-tests, performance]
+    steps:
+      - name: Indicar éxito o fallo
+        run: |
+          {
+            echo "## Resultado del pipeline"
+            echo "| Job | Resultado |"
+            echo "|---|---|"
+            echo "| UI | ${{ needs.ui-tests.result }} |"
+            echo "| API | ${{ needs.api-tests.result }} |"
+            echo "| Performance (informativo) | ${{ needs.performance.result }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ needs.ui-tests.result }}" != "success" ] || [ "${{ needs.api-tests.result }}" != "success" ]; then
+            echo "::error::Pipeline FALLIDO"; exit 1
+          fi
+          echo "Pipeline EXITOSO"
