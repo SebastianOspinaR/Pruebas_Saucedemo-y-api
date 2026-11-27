@@ -1,10 +1,5 @@
 node_modules/
-reports/html/
-reports/test-results/
-reports/junit/
-reports/performance/
 playwright-report/
-test-results/
 .env
 .features-gen/
-reports/cucumber/
+
