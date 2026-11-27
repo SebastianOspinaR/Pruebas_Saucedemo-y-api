@@ -1,3 +1,4 @@
+Para el desarrollo de los .md me ayude con la IA, K6 tambien me ayude ya que no tenia conocimiento intente desarrollarlo lo mejor posible, tambien deje un paso a paso de como se ejecuto
 <div align="center">
 
 # 🧪 QA Automation — UI, API, Performance y CI/CD
