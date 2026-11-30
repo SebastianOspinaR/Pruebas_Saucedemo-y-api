@@ -15,7 +15,7 @@ Para el desarrollo de los .md me ayude con la IA, K6 tambien me ayude ya que no 
 
 Repositorio de automatización que integra pruebas de interfaz de usuario (UI), API y rendimiento en una misma solución. Utiliza **Playwright + TypeScript**, escenarios **Gherkin** implementados con `playwright-bdd`, el patrón **Page Object Model (POM)** y un pipeline de **GitHub Actions**.
 
-> **Nota:** los resultados de ejecución no se incluyen como valores fijos en esta documentación. Completa la sección [Resultados de ejecución](#-resultados-de-ejecución) con las métricas y evidencias obtenidas en tu entorno.
+> **Nota:** los resultados de la sección [Resultados de ejecución](#-resultados-de-ejecución) corresponden a ejecuciones concretas (con fecha indicada) y pueden variar entre corridas, porque los servicios bajo prueba son públicos y compartidos. Lo marcado como *Pendiente de registrar* aún no tiene un resultado confirmado.
 
 ---
 
@@ -602,24 +602,28 @@ Para más información consulta la documentación oficial:
 | [Estrategia de pruebas](documentation/01-estrategia-de-pruebas.md) | Alcance, tipos de prueba, riesgos y criterios |
 | [Escenarios y casos](documentation/02-casos-de-prueba.md) | Casos priorizados y datos de prueba |
 | [Reporte de hallazgos](documentation/03-reporte-de-hallazgos.md) | Hallazgos identificados y observaciones |
-| [Análisis de performance](documentation/04-analisis-de-performance.md) | Diseño, resultados por completar e interpretación de k6 |
+| [Análisis de performance](documentation/04-analisis-de-performance.md) | Diseño, resultados e interpretación de k6 |
 | [Feedback y conclusiones](documentation/05-feedback-y-conclusiones.md) | Conclusiones y oportunidades de mejora |
 
 ## 📈 Resultados de ejecución
 
-Completa esta sección con datos obtenidos de tus ejecuciones reales. No mantengas valores de ejemplo como si fueran resultados medidos.
+Datos obtenidos de ejecuciones reales, en entorno local (hora UTC-5). Pueden variar entre corridas porque los servicios bajo prueba son públicos y compartidos.
 
 | Suite | Resultado real | Evidencia / enlace |
 |---|---|---|
-| UI | Pendiente de registrar | `reports/html/` o artefacto `reporte-ui` |
+| UI | **7 de 7 pruebas aprobadas** (0 fallidas, 0 *flaky*, 0 omitidas) en 9.1 s — ejecución del 28/11/2026, 21:07 | `reports/html/`, `reports/junit/results.xml`, `reports/cucumber/report.html` |
 | API | Pendiente de registrar | `reports/html/` o artefacto `reporte-api` |
-| Performance | Pendiente de registrar | `reports/performance/` o artefacto `reporte-performance` |
+| Performance | **Umbrales cumplidos:** P90 153 ms, P95 155 ms, 0 % de errores, 100 % de checks y 7.7 req/s promedio con 10 VUs — ejecución del 27/11/2026, 13:34 | `reports/performance/summary.json`, `reports/performance/report.html` y [análisis](documentation/04-analisis-de-performance.md) |
 | GitHub Actions — ejecución normal | Pendiente de registrar | URL del run |
 | GitHub Actions — fallo controlado | Pendiente de registrar | URL del run |
 
+**Detalle UI:** Flujo 1 (compra con validación de Subtotal + Impuesto = Total) 1/1 · Flujo 2 (carrito y validaciones de checkout) 4/4, es decir, 1 escenario y 3 ejemplos de campos obligatorios · Login con credenciales no válidas 2/2.
+
 ### Conclusión
 
-Registra una conclusión basada en los resultados obtenidos. Para performance, menciona la carga aplicada, P90, P95, tasa de errores y checks. Para UI y API, indica los escenarios ejecutados, aprobados, fallidos y los hallazgos confirmados.
+- **UI:** los 7 escenarios automatizados pasaron: orden por precio, Subtotal + Impuesto = Total con impuesto del 8 %, confirmación de compra, eliminación del producto más caro del carrito, validación de cada campo obligatorio del checkout y mensajes de error de login. Las pruebas automatizadas no arrojaron fallos.
+- **Performance:** `GET /booking` soportó la carga definida (ramp-up de 30 s y 2 min sostenidos con 10 VUs): P90 de 153 ms (umbral < 1500 ms), P95 de 155 ms (umbral < 2000 ms), 0 % de errores y 3,504 de 3,504 checks. La latencia se mantuvo estable durante toda la prueba. Al ser un servicio público y compartido, el resultado no es extrapolable a producción.
+- **API y pipeline:** pendientes de registrar. Los hallazgos de API del [reporte de hallazgos](documentation/03-reporte-de-hallazgos.md) siguen sin confirmarse hasta contar con una ejecución real de esa suite.
 
 ---
 

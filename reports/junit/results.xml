@@ -1,49 +1,22 @@
-<testsuites id="" name="" tests="14" failures="0" skipped="0" errors="0" time="8.488866">
-<testsuite name=".features-gen\ui\ui\features\flujo1-compra.feature.spec.js" timestamp="2026-11-27T18:23:36.448Z" hostname="ui" tests="1" failures="0" skipped="0" time="5.44" errors="0">
-<testcase name="Flujo 1 - Selección dinámica y validación de compra › Comprar el producto más barato y el más caro validando Subtotal + Impuesto = Total" classname=".features-gen\ui\ui\features\flujo1-compra.feature.spec.js" time="5.44">
+<testsuites id="" name="" tests="7" failures="0" skipped="0" errors="0" time="7.049518">
+<testsuite name=".features-gen\ui\ui\features\flujo1-compra.feature.spec.js" timestamp="2026-11-30T12:24:13.721Z" hostname="ui" tests="1" failures="0" skipped="0" time="5.266" errors="0">
+<testcase name="Flujo 1 - Selección dinámica y validación de compra › Comprar el producto más barato y el más caro validando Subtotal + Impuesto = Total" classname=".features-gen\ui\ui\features\flujo1-compra.feature.spec.js" time="5.266">
 </testcase>
 </testsuite>
-<testsuite name=".features-gen\ui\ui\features\flujo2-carrito.feature.spec.js" timestamp="2026-11-27T18:23:36.448Z" hostname="ui" tests="4" failures="0" skipped="0" time="19.16" errors="0">
-<testcase name="Flujo 2 - Carrito y validaciones › Eliminar el producto de mayor precio y validar el error de checkout sin datos" classname=".features-gen\ui\ui\features\flujo2-carrito.feature.spec.js" time="4.806">
+<testsuite name=".features-gen\ui\ui\features\flujo2-carrito.feature.spec.js" timestamp="2026-11-30T12:24:13.721Z" hostname="ui" tests="4" failures="0" skipped="0" time="20.841" errors="0">
+<testcase name="Flujo 2 - Carrito y validaciones › Eliminar el producto de mayor precio y validar el error de checkout sin datos" classname=".features-gen\ui\ui\features\flujo2-carrito.feature.spec.js" time="5.605">
 </testcase>
-<testcase name="Flujo 2 - Carrito y validaciones › Validar cada campo obligatorio del checkout › Ejemplos: #1" classname=".features-gen\ui\ui\features\flujo2-carrito.feature.spec.js" time="4.819">
+<testcase name="Flujo 2 - Carrito y validaciones › Validar cada campo obligatorio del checkout › Ejemplos: #1" classname=".features-gen\ui\ui\features\flujo2-carrito.feature.spec.js" time="5.123">
 </testcase>
-<testcase name="Flujo 2 - Carrito y validaciones › Validar cada campo obligatorio del checkout › Ejemplos: #2" classname=".features-gen\ui\ui\features\flujo2-carrito.feature.spec.js" time="4.932">
+<testcase name="Flujo 2 - Carrito y validaciones › Validar cada campo obligatorio del checkout › Ejemplos: #2" classname=".features-gen\ui\ui\features\flujo2-carrito.feature.spec.js" time="5.473">
 </testcase>
-<testcase name="Flujo 2 - Carrito y validaciones › Validar cada campo obligatorio del checkout › Ejemplos: #3" classname=".features-gen\ui\ui\features\flujo2-carrito.feature.spec.js" time="4.603">
-</testcase>
-</testsuite>
-<testsuite name=".features-gen\ui\ui\features\login.feature.spec.js" timestamp="2026-11-27T18:23:36.448Z" hostname="ui" tests="2" failures="0" skipped="0" time="5.154" errors="0">
-<testcase name="Inicio de sesión en SauceDemo › Credenciales no válidas muestran un mensaje de error › Ejemplos: #1" classname=".features-gen\ui\ui\features\login.feature.spec.js" time="4.141">
-</testcase>
-<testcase name="Inicio de sesión en SauceDemo › Credenciales no válidas muestran un mensaje de error › Ejemplos: #2" classname=".features-gen\ui\ui\features\login.feature.spec.js" time="1.013">
+<testcase name="Flujo 2 - Carrito y validaciones › Validar cada campo obligatorio del checkout › Ejemplos: #3" classname=".features-gen\ui\ui\features\flujo2-carrito.feature.spec.js" time="4.64">
 </testcase>
 </testsuite>
-<testsuite name=".features-gen\api\api\features\reserva-ciclo-de-vida.feature.spec.js" timestamp="2026-11-27T18:23:36.448Z" hostname="api" tests="1" failures="0" skipped="0" time="0.65" errors="0">
-<testcase name="Ciclo de vida de una reserva en Restful Booker › Crear, consultar, actualizar y eliminar una reserva" classname=".features-gen\api\api\features\reserva-ciclo-de-vida.feature.spec.js" time="0.65">
+<testsuite name=".features-gen\ui\ui\features\login.feature.spec.js" timestamp="2026-11-30T12:24:13.721Z" hostname="ui" tests="2" failures="0" skipped="0" time="5.634" errors="0">
+<testcase name="Inicio de sesión en SauceDemo › Credenciales no válidas muestran un mensaje de error › Ejemplos: #1" classname=".features-gen\ui\ui\features\login.feature.spec.js" time="4.486">
 </testcase>
-</testsuite>
-<testsuite name=".features-gen\api\api\features\reserva-validaciones.feature.spec.js" timestamp="2026-11-27T18:23:36.448Z" hostname="api" tests="6" failures="0" skipped="0" time="2.287" errors="0">
-<testcase name="Validaciones y escenarios negativos de reservas › El listado de reservas incluye la reserva recién creada" classname=".features-gen\api\api\features\reserva-validaciones.feature.spec.js" time="0.546">
-</testcase>
-<testcase name="Validaciones y escenarios negativos de reservas › Consultar una reserva inexistente" classname=".features-gen\api\api\features\reserva-validaciones.feature.spec.js" time="0.249">
-</testcase>
-<testcase name="Validaciones y escenarios negativos de reservas › Actualizar una reserva sin token es rechazado" classname=".features-gen\api\api\features\reserva-validaciones.feature.spec.js" time="0.458">
-</testcase>
-<testcase name="Validaciones y escenarios negativos de reservas › Eliminar una reserva sin token es rechazado y la reserva se conserva" classname=".features-gen\api\api\features\reserva-validaciones.feature.spec.js" time="0.495">
-</testcase>
-<testcase name="Validaciones y escenarios negativos de reservas › Credenciales inválidas no entregan token" classname=".features-gen\api\api\features\reserva-validaciones.feature.spec.js" time="0.299">
-</testcase>
-<testcase name="Validaciones y escenarios negativos de reservas › Crear una reserva con campos obligatorios faltantes debería responder 400" classname=".features-gen\api\api\features\reserva-validaciones.feature.spec.js" time="0.24">
-<properties>
-<property name="fail" value="D-01: Restful Booker devuelve 500 ante un payload incompleto; se esperaba 400.">
-</property>
-</properties>
-<system-out>
-<![CDATA[
-[[ATTACHMENT|..\test-results\api-features-reserva-valid-a5c6e-antes-debería-responder-400-api\error-context.md]]
-]]>
-</system-out>
+<testcase name="Inicio de sesión en SauceDemo › Credenciales no válidas muestran un mensaje de error › Ejemplos: #2" classname=".features-gen\ui\ui\features\login.feature.spec.js" time="1.148">
 </testcase>
 </testsuite>
 </testsuites>

@@ -1,3 +1,4 @@
+
 {
   "name": "qa-technical-test",
   "version": "1.0.0",
@@ -10,6 +11,7 @@
     "test:ui:headed": "bddgen && playwright test --project=ui --headed",
     "perf": "node -e \"require('fs').mkdirSync('reports/performance',{recursive:true})\" && k6 run performance/get-booking-load.js",
     "perf:report": "node -e \"require('fs').mkdirSync('reports/performance',{recursive:true})\" && k6 run --out web-dashboard=export=reports/performance/report.html performance/get-booking-load.js",
+    "test:evidence": "npm run test:all && npm run perf:report",
     "report": "playwright show-report reports/html",
     "typecheck": "tsc --noEmit",
     "bddgen": "bddgen",
